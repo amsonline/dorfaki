@@ -221,7 +221,7 @@ $(document).ready(function () {
   }
 
   // Load Divar posts on page load
-  $(window).on('load', function () {
+  $(function () {
     loadDivarPosts();
   });
 });
