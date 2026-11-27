@@ -23,11 +23,13 @@ $address    = '';
 $email      = '';
 $telegram   = '';
 $whatsapp   = '';
+$lat        = '';
+$lng        = '';
 
 // Load existing values from database
 try {
     $pdo = dorfakiDb();
-    $stmt = $pdo->prepare('SELECT tel, address, email, telegram, whatsapp FROM contact_info WHERE id = 1');
+    $stmt = $pdo->prepare('SELECT tel, address, email, telegram, whatsapp, lat, lng FROM contact_info WHERE id = 1');
     $stmt->execute();
     $row = $stmt->fetch();
     if ($row) {
@@ -49,6 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email     = trim($_POST['email']      ?? '');
     $telegram  = trim($_POST['telegram']   ?? '');
     $whatsapp  = trim($_POST['whatsapp']   ?? '');
+    $lat       = trim($_POST['lat']        ?? '');
+    $lng       = trim($_POST['lng']        ?? '');
 
     try {
         $pdo = dorfakiDb();
@@ -58,7 +62,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 address = :address,
                 email = :email,
                 telegram = :telegram,
-                whatsapp = :whatsapp
+                whatsapp = :whatsapp,
+                lat = :lat,
+                lng = :lng
             WHERE id = 1
         ');
         $stmt->execute([
@@ -67,6 +73,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':email'     => $email === '' ? null : $email,
             ':telegram'  => $telegram === '' ? null : $telegram,
             ':whatsapp'  => $whatsapp === '' ? null : $whatsapp,
+            ':lat'       => $lat === '' ? null : $lat,
+            ':lng'       => $lng === '' ? null : $lng,
         ]);
 
         $message      = 'اطلاعات تماس با موفقیت ذخیره شد.';
@@ -148,6 +156,26 @@ $pageSubtitle = 'اطلاعات تماس نمایش داده شده در سای�
                    value="<?= htmlspecialchars($whatsapp, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>"
                    
                    class="admin-input" />
+        </div>
+
+        <div class="form-field">
+            <label class="admin-field-label flex items-center gap-2 text-right" for="lat">
+                <span>عرض</span>
+            </label>
+            <input type="text" id="lat" name="lat"
+                   value="<?= htmlspecialchars($lat, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>"
+                   class="admin-input" />
+            <span class="text-xs text-gray-400 block mt-1">(عرض برای نقشه)</span>
+        </div>
+
+        <div class="form-field">
+            <label class="admin-field-label flex items-center gap-2 text-right" for="lng">
+                <span>طول</span>
+            </label>
+            <input type="text" id="lng" name="lng"
+                   value="<?= htmlspecialchars($lng, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>"
+                   class="admin-input" />
+            <span class="text-xs text-gray-400 block mt-1">(طول برای نقشه)</span>
         </div>
 
         <button type="submit" class="admin-btn w-full py-3">

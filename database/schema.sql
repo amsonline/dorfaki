@@ -33,13 +33,15 @@ ON DUPLICATE KEY UPDATE `username` = `username`;
 -- Fields left blank (NULL/empty) are hidden on the website.
 -- --------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `contact_info` (
-    `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `tel`        VARCHAR(100) DEFAULT NULL COMMENT 'تلفن',
-    `address`    VARCHAR(255) DEFAULT NULL COMMENT 'آدرس',
-    `email`      VARCHAR(150) DEFAULT NULL COMMENT 'ایمیل',
-    `telegram`   VARCHAR(100) DEFAULT NULL COMMENT 'شناسه تلگرام',
-    `whatsapp`   VARCHAR(255) DEFAULT NULL COMMENT 'لینک واتساپ',
-    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    `id`           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `tel`          VARCHAR(100) DEFAULT NULL COMMENT 'تلفن',
+    `address`      VARCHAR(255) DEFAULT NULL COMMENT 'آدرس',
+    `email`        VARCHAR(150) DEFAULT NULL COMMENT 'ایمیل',
+    `telegram`     VARCHAR(100) DEFAULT NULL COMMENT 'شناسه تلگرام',
+    `whatsapp`     VARCHAR(255) DEFAULT NULL COMMENT 'لینک واتساپ',
+    `lat`          VARCHAR(50) DEFAULT NULL COMMENT 'Latitude',
+    `lng`          VARCHAR(50) DEFAULT NULL COMMENT 'Longitude',
+    `updated_at`   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
