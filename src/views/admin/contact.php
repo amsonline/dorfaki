@@ -184,4 +184,62 @@ $pageSubtitle = 'اطلاعات تماس نمایش داده شده در سای�
     </form>
 </div>
 
+<!-- QR Code Button (below all content) -->
+<button id="btnShowQr" class="admin-btn w-full py-3 mt-6 bg-primary-600 hover:bg-primary-500">
+    📱 نمایش QR کد تماس
+</button>
+
+<!-- QR Code Modal -->
+<div id="qrModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="bg-gray-900 rounded-2xl p-6 md:p-8 max-w-md w-full mx-4 shadow-2xl border border-gray-700 text-right">
+    <div class="flex justify-end mb-2">
+      <button id="qrModalClose" class="text-gray-400 hover:text-white text-sm">بستن</button>
+    </div>
+    <h3 class="text-white font-bold text-lg mb-3 text-center">QR کد تماس</h3>
+    <p class="text-xs text-gray-400 mb-4 text-center">اسکن کنید برای تماس مستقیم</p>
+    <div class="flex justify-center mb-4">
+      <img id="qrImage" src="" alt="QR Code" class="w-64 h-64 bg-white rounded-lg p-1 border border-gray-300" />
+    </div>
+    <p class="text-xs text-gray-500 mb-5 text-center break-all" id="qrUrl"></p>
+    <button id="qrModalOpen" class="admin-btn w-full py-3 text-sm">بازشه در تب جدید</button>
+  </div>
+</div>
+
 <?php require_once __DIR__ . '/layout-footer.php'; ?>
+
+<script>
+    $(document).ready(function () {
+        var $modal    = $('#qrModal');
+        var $image    = $('#qrImage');
+        var $urlText  = $('#qrUrl');
+        var $openBtn  = $('#qrModalOpen');
+        var qrUrl     = window.location.origin + '/qr';
+
+        $urlText.text(qrUrl);
+
+        // Generate and show the QR code targeting the same host with /qr endpoint
+        $('#btnShowQr').on('click', function () {
+            $image.attr('src', 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=' + encodeURIComponent(qrUrl));
+            $modal.removeClass('hidden').attr('aria-hidden', 'false');
+        });
+
+        function closeModal() {
+            $modal.addClass('hidden').attr('aria-hidden', 'true');
+            $image.attr('src', '');
+        }
+
+        $('#qrModalClose').on('click', closeModal);
+
+        // Close when clicking the backdrop
+        $modal.on('click', function (e) {
+            if (e.target === $modal[0]) {
+                closeModal();
+            }
+        });
+
+        // Open the QR page in a new tab
+        $openBtn.on('click', function () {
+            window.open(qrUrl, '_blank');
+        });
+    });
+</script>

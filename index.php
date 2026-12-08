@@ -221,6 +221,17 @@ if ($method === 'GET' && $uri === '/health') {
     ]);
 }
 
+// QR landing page — contact QR code target (hero + body-bg + contact section)
+if ($method === 'GET' && $uri === '/qr') {
+    $viewFile = VIEWS_DIR . '/qr.php';
+    if (is_file($viewFile) && is_readable($viewFile)) {
+        header('Content-Type: text/html; charset=utf-8');
+        require $viewFile;
+        exit;
+    }
+    sendJson(500, ['success' => false, 'message' => 'خطا در بارگذاری صفحه QR.']);
+}
+
 // Contact form API endpoint
 if ($method === 'POST' && $uri === '/api/contact') {
     // Accept both JSON and form-encoded input

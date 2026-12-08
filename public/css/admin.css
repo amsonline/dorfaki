@@ -552,3 +552,44 @@ html[dir="rtl"] .admin-login label {
 .preview-item span.text-gray-500 {
   color: #64748b !important;
 }
+
+/* ===== QR Code Modal (admin contact page) =====
+   Tailwind purges classes only found in .html/.js files, so several
+   modal utilities (rounded-2xl, shadow-2xl, p-6, backdrop-blur-sm) are
+   missing from output.css. These custom rules guarantee the modal looks
+   correct on the admin panel. */
+#qrModal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 50 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+#qrModal.hidden {
+  display: none !important;
+}
+#qrModal > div {
+  width: 100% !important;
+  max-width: 28rem !important;
+  margin: 1rem !important;
+  padding: 1.5rem !important;
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+  color: #e2e8f0 !important;
+}
+#qrModal img#qrImage {
+  width: 16rem !important;
+  height: 16rem !important;
+  background: #fff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 0.5rem !important;
+  padding: 0.25rem !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
